@@ -1,0 +1,641 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cook-Kit Recipe Metadata v1.1 v1.1+package",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "veg_nonveg",
+    "primary_protein",
+    "secondary_protein",
+    "contains_paneer",
+    "contains_dairy",
+    "contains_egg",
+    "spice_level",
+    "oil_level",
+    "calorie_density",
+    "protein_density",
+    "health_positioning",
+    "cuisine_style",
+    "region_style",
+    "prep_time_minutes",
+    "cook_time_minutes",
+    "difficulty_level",
+    "carb_type",
+    "meal_type",
+    "diet_tags",
+    "allergen_tags",
+    "comfort_food",
+    "kid_friendly",
+    "weekday_suitable",
+    "weekend_indulgent",
+    "best_seller",
+    "pairs_with",
+    "avoid_if",
+    "seasonality",
+    "typical_spice_profile",
+    "typical_user_intents"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^CK-CMB-\\d{4}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "veg_nonveg": {
+      "type": "string",
+      "enum": [
+        "eggitarian",
+        "non_veg",
+        "veg"
+      ]
+    },
+    "primary_protein": {
+      "type": "string",
+      "enum": [
+        "bottle_gourd",
+        "broccoli",
+        "cashew",
+        "cheese",
+        "chicken",
+        "dairy",
+        "egg",
+        "eggplant",
+        "fenugreek_leaves",
+        "fish",
+        "gram_flour",
+        "halloumi",
+        "legumes",
+        "lentils",
+        "mixed_vegetables",
+        "moong_beans",
+        "mushroom",
+        "mustard_greens",
+        "mutton",
+        "none",
+        "paneer",
+        "pasta",
+        "peanuts",
+        "peas",
+        "plant_based",
+        "potato",
+        "prawn",
+        "prawns",
+        "quinoa",
+        "soya",
+        "soya_chunks",
+        "toor_dal",
+        "veg",
+        "vegetable",
+        "vegetables"
+      ]
+    },
+    "secondary_protein": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "beans",
+        "black_bean",
+        "black_chana",
+        "bottle_gourd",
+        "cabbage",
+        "cashew",
+        "chicken",
+        "coconut",
+        "corn",
+        "cowpeas",
+        "drumstick",
+        "eggplant",
+        "fish",
+        "green_moong",
+        "green_peas",
+        "herbs",
+        "ivy_gourd",
+        "leafy_greens",
+        "lentils",
+        "mushroom",
+        "mutton",
+        "noodles",
+        "okra",
+        "paneer",
+        "pasta",
+        "peas",
+        "potato",
+        "prawn",
+        "prawns",
+        "pumpkin",
+        "quinoa",
+        "rice",
+        "spinach",
+        "tomato",
+        "vegetable",
+        "vegetables",
+        "walnuts",
+        null
+      ]
+    },
+    "contains_paneer": {
+      "type": "boolean"
+    },
+    "contains_dairy": {
+      "type": "boolean"
+    },
+    "contains_egg": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "spice_level": {
+      "type": "string",
+      "enum": [
+        "medium",
+        "mild",
+        "spicy",
+        "very_spicy"
+      ]
+    },
+    "oil_level": {
+      "type": "string",
+      "enum": [
+        "high",
+        "low",
+        "medium"
+      ]
+    },
+    "calorie_density": {
+      "type": "string",
+      "enum": [
+        "high",
+        "low",
+        "medium"
+      ]
+    },
+    "protein_density": {
+      "type": "string",
+      "enum": [
+        "high",
+        "low",
+        "medium"
+      ]
+    },
+    "health_positioning": {
+      "type": "string",
+      "enum": [
+        "balanced",
+        "comfort",
+        "healthy",
+        "indulgent",
+        "light"
+      ]
+    },
+    "cuisine_style": {
+      "type": "string",
+      "enum": [
+        "asian",
+        "continental",
+        "desi_chinese",
+        "indian",
+        "indo_chinese",
+        "international",
+        "north_indian",
+        "south_indian",
+        "thai",
+        "west_indian"
+      ]
+    },
+    "region_style": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "andhra",
+        "asian",
+        "basque",
+        "bengali",
+        "chettinad",
+        "coastal",
+        "continental",
+        "coorg",
+        "french",
+        "fusion",
+        "goan",
+        "gujarati",
+        "himachali",
+        "home_style",
+        "homestyle",
+        "hyderabadi",
+        "indo_chinese",
+        "italian",
+        "jain",
+        "japanese",
+        "japanese_fusion",
+        "karnataka",
+        "kashmiri",
+        "kerala",
+        "kolhapuri",
+        "konkan",
+        "korean",
+        "lucknowi",
+        "maharashtrian",
+        "malabar",
+        "malvani",
+        "malwani",
+        "mangalorean",
+        "mediterranean",
+        "mexican",
+        "mexican_thai",
+        "mumbai_street",
+        "nagpur",
+        "north_indian",
+        "portuguese_goan",
+        "punjabi",
+        "south_east_asian",
+        "south_indian",
+        "street_style",
+        "tamil",
+        "telangana",
+        "thai",
+        "tibetan_chinese",
+        "tibetan_western",
+        "western",
+        null
+      ]
+    },
+    "prep_time_minutes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 240
+    },
+    "cook_time_minutes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 240
+    },
+    "difficulty_level": {
+      "type": "string",
+      "enum": [
+        "easy",
+        "hard",
+        "medium"
+      ]
+    },
+    "carb_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "bread",
+        "grain",
+        "lentils",
+        "low_carb",
+        "none",
+        "noodles",
+        "pasta",
+        "quinoa",
+        "rice",
+        "rice_noodles",
+        "wheat",
+        null
+      ]
+    },
+    "meal_type": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "dinner",
+          "lunch"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "diet_tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "comfort_food",
+          "eggitarian",
+          "gluten_free",
+          "healthy",
+          "high_protein",
+          "jain",
+          "light_meal",
+          "low_carb",
+          "veg",
+          "vegan",
+          "vegetarian"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "allergen_tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "coconut",
+          "dairy",
+          "egg",
+          "fish",
+          "gluten",
+          "lentils",
+          "nuts",
+          "peanuts",
+          "seafood",
+          "sesame",
+          "shellfish",
+          "soy"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "comfort_food": {
+      "type": "boolean"
+    },
+    "kid_friendly": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "yes",
+            "maybe",
+            "no"
+          ]
+        },
+        {
+          "type": "boolean"
+        }
+      ],
+      "description": "v1.1 canonical is yes|maybe|no. Boolean accepted temporarily for backward compatibility; normalize in Step 5.6."
+    },
+    "weekday_suitable": {
+      "type": "boolean"
+    },
+    "weekend_indulgent": {
+      "type": "boolean"
+    },
+    "best_seller": {
+      "type": "boolean"
+    },
+    "pairs_with": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "biryani_rice",
+          "chapati",
+          "chilli_chicken",
+          "garlic_bread",
+          "jasmine_rice",
+          "jeera_rice",
+          "manchurian",
+          "papad",
+          "paratha",
+          "raita",
+          "raita_optional",
+          "rice",
+          "salad",
+          "steamed_rice",
+          "tomato_rice"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "avoid_if": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "coconut_allergy",
+          "dairy_intolerance",
+          "egg_allergy",
+          "fish_allergy",
+          "gluten_intolerance",
+          "gluten_intolerant",
+          "lactose_intolerance",
+          "lactose_intolerant",
+          "nut_allergy",
+          "peanut_allergy",
+          "seafood_allergy",
+          "sesame_allergy",
+          "shellfish_allergy",
+          "soy_allergy"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "seasonality": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "all_year",
+          "summer",
+          "winter"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "typical_spice_profile": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "typical_user_intents": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "time_to_table_minutes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 5,
+      "maximum": 120
+    },
+    "active_cook_minutes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 120
+    },
+    "prep_required_level": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "minimal",
+        "moderate",
+        "none",
+        null
+      ]
+    },
+    "cook_method": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "stovetop",
+          "oven",
+          "airfryer",
+          "microwave",
+          "pressure_cooker",
+          "no_cook"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "required_equipment": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "pan",
+          "pot",
+          "kadai",
+          "tawa",
+          "oven",
+          "airfryer",
+          "microwave",
+          "pressure_cooker",
+          "blender",
+          "mixing_bowl",
+          "grater",
+          "knife_board"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "one_pan_possible": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "flavor_profile": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "creamy",
+          "tangy",
+          "smoky",
+          "sweetish",
+          "spicy",
+          "umami",
+          "herby",
+          "garlicky",
+          "coconutty",
+          "tomatoey",
+          "peppery",
+          "buttery"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "heat_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "chilli_heat",
+        "mild_warmth",
+        "pepper_heat",
+        null
+      ]
+    },
+    "occasion_tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "weekday_dinner",
+          "lunchbox",
+          "guests",
+          "comfort_food",
+          "light_meal",
+          "indulgent",
+          "date_night",
+          "kids_meal",
+          "high_protein"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "common_dislike_ingredients": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "capsicum",
+          "mushrooms",
+          "okra",
+          "brinjal",
+          "bitter_gourd",
+          "cauliflower",
+          "cabbage",
+          "broccoli",
+          "peas",
+          "corn",
+          "spinach",
+          "fenugreek_leaves",
+          "coriander",
+          "curry_leaves",
+          "coconut",
+          "raisins",
+          "anise",
+          "cloves",
+          "cinnamon",
+          "mustard_seeds",
+          "tamarind",
+          "tomato",
+          "onion",
+          "garlic",
+          "ginger"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "package": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Subscription package / plan grouping (e.g., Ghar ka Khana, Aaj Kuch Naya, Khana Khazana)."
+    },
+    "source_sku": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Original SKU / source identifier from input sheet (e.g., G7, C36, 148)."
+    }
+  },
+  "description": "\n\nv1.1 adds time/effort, method/equipment, flavor profile, occasion/audience, and dislike ingredient support as OPTIONAL fields.",
+  "$id": "https://cook-kit.local/schemas/recipe_metadata_v1_1.schema.json"
+}

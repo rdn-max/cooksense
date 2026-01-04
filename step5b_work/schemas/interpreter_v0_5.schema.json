@@ -1,0 +1,359 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cook-kit.com/schemas/interpreter_v0_5.schema.json",
+  "title": "CookSense Interpreter Output v0.5",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "utterance",
+    "intent",
+    "slots",
+    "missing_one",
+    "confidence"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "interpreter_v0_5"
+    },
+    "utterance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "lang"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "lang": {
+          "type": "string",
+          "enum": [
+            "en",
+            "hi",
+            "hinglish",
+            "ar",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "intent": {
+      "type": "string",
+      "enum": [
+        "RECOMMEND",
+        "SHOW_MENU",
+        "SHOW_BEST_SELLERS",
+        "PRICING",
+        "DELIVERY",
+        "FRESHNESS",
+        "HOW_IT_WORKS",
+        "SUBSCRIPTION",
+        "ALLERGEN_INFO",
+        "HELP",
+        "GREETING",
+        "OTHER_INFO"
+      ]
+    },
+    "slots": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "servings",
+        "protein_mode",
+        "dietary",
+        "allergies",
+        "spice_level",
+        "health_goals",
+        "time_budget_mins",
+        "budget_aed",
+        "vibe",
+        "cuisine_style",
+        "explicit_show"
+      ],
+      "properties": {
+        "servings": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "enum": [
+            2,
+            4,
+            null
+          ]
+        },
+        "protein_mode": {
+          "type": "string",
+          "enum": [
+            "UNKNOWN",
+            "VEG_ONLY",
+            "NONVEG_ONLY",
+            "MIX"
+          ]
+        },
+        "dietary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "jain",
+            "vegetarian",
+            "halal_required",
+            "no_egg"
+          ],
+          "properties": {
+            "jain": {
+              "type": "boolean"
+            },
+            "vegetarian": {
+              "type": "boolean"
+            },
+            "halal_required": {
+              "type": "boolean"
+            },
+            "no_egg": {
+              "type": "boolean"
+            }
+          }
+        },
+        "allergies": {
+          "type": "array",
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "PEANUTS",
+              "TREE_NUTS",
+              "DAIRY",
+              "GLUTEN",
+              "EGG",
+              "SOY",
+              "SESAME",
+              "SHELLFISH",
+              "FISH",
+              "UNKNOWN"
+            ]
+          }
+        },
+        "spice_level": {
+          "type": "string",
+          "enum": [
+            "UNKNOWN",
+            "LOW",
+            "MEDIUM",
+            "HIGH"
+          ]
+        },
+        "health_goals": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "high_protein",
+            "low_fat",
+            "low_calorie",
+            "low_oil"
+          ],
+          "properties": {
+            "high_protein": {
+              "type": "boolean"
+            },
+            "low_fat": {
+              "type": "boolean"
+            },
+            "low_calorie": {
+              "type": "boolean"
+            },
+            "low_oil": {
+              "type": "boolean"
+            }
+          }
+        },
+        "time_budget_mins": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 5,
+          "maximum": 60
+        },
+        "budget_aed": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 500
+        },
+        "vibe": {
+          "type": "string",
+          "enum": [
+            "UNKNOWN",
+            "COMFORT",
+            "LIGHT",
+            "SPICY_CRAVING",
+            "HIGH_PROTEIN",
+            "QUICK_FIX",
+            "DATE_NIGHT",
+            "KIDS_FRIENDLY"
+          ]
+        },
+        "cuisine_style": {
+          "type": "array",
+          "maxItems": 5,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "INDIAN",
+              "NORTH_INDIAN",
+              "SOUTH_INDIAN",
+              "MAHARASHTRIAN",
+              "GOAN",
+              "INDO_CHINESE",
+              "MEXICAN",
+              "MEDITERRANEAN",
+              "WESTERN",
+              "UNKNOWN"
+            ]
+          }
+        },
+        "explicit_show": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "CARDS",
+            "MENU_SLICE",
+            "BEST_SELLERS"
+          ]
+        }
+      }
+    },
+    "missing_one": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "reason"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "SERVINGS",
+            "PROTEIN_MODE",
+            "SPICE_LEVEL",
+            "DIETARY_JAIN",
+            "ALLERGIES",
+            "TIME_BUDGET_MINS",
+            "BUDGET_AED"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 200
+        }
+      }
+    },
+    "confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "overall",
+        "intent",
+        "slots"
+      ],
+      "properties": {
+        "overall": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "intent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "slots": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "servings",
+            "protein_mode",
+            "dietary",
+            "allergies",
+            "spice_level",
+            "health_goals",
+            "time_budget_mins",
+            "budget_aed",
+            "vibe",
+            "cuisine_style",
+            "explicit_show"
+          ],
+          "properties": {
+            "servings": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "protein_mode": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "dietary": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "allergies": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "spice_level": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "health_goals": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "time_budget_mins": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "budget_aed": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "vibe": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "cuisine_style": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "explicit_show": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

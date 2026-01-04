@@ -1,0 +1,2 @@
+# CookSense Phase 0.5
+jsonschema>=4.21.0

@@ -1,0 +1,78 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Cook-Kit Phase 0 Debug UI</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 16px; }
+    .row { display: flex; gap: 16px; }
+    .col { flex: 1; border: 1px solid #ddd; padding: 12px; border-radius: 8px; }
+    .chat { height: 260px; overflow: auto; border: 1px solid #eee; padding: 8px; border-radius: 6px; background: #fafafa; }
+    .msg { margin: 6px 0; }
+    .me { font-weight: bold; }
+    .bot { font-weight: bold; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .chip { border: 1px solid #ccc; padding: 6px 10px; border-radius: 18px; cursor: pointer; background: white; }
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    .card { border: 1px solid #eee; border-radius: 8px; padding: 10px; background: white; }
+    pre { white-space: pre-wrap; word-wrap: break-word; background: #0b1020; color: #d6e0ff; padding: 10px; border-radius: 8px; overflow: auto; }
+    textarea { width: 100%; height: 64px; }
+    button { padding: 10px 12px; cursor: pointer; }
+    .small { font-size: 12px; color: #666; }
+  </style>
+</head>
+<body>
+  <h2>Cook-Kit Phase 0 — Debug UI</h2>
+  <div class="small">Type a message → see final reply + dish cards + debug reasoning. (Steps 1–5 applied)</div>
+
+  <div class="row" style="margin-top:12px;">
+    <div class="col">
+      <div class="chat" id="chat"></div>
+      <div style="margin-top:10px;">
+        <textarea id="msg" placeholder="Try: hi | what is cook kit | suggest something for tonight | more protein less fat"></textarea>
+        <div style="display:flex; gap:10px; margin-top:8px;">
+          <button id="send">Send</button>
+          <button id="download">Download debug log</button>
+          <button id="clearlog">Clear log</button>
+          <button id="metrics">Show metrics</button>
+          <label style="display:flex;align-items:center;gap:6px;">
+            <input type="checkbox" id="debug" checked/> Debug
+          </label>
+        </div>
+      </div>
+      <div id="chips" class="chips"></div>
+    </div>
+
+    <div class="col">
+      <h3>Final reply (last)</h3>
+      <div id="reply" style="white-space:pre-wrap;"></div>
+
+      <h3 style="margin-top:14px;">Dish cards</h3>
+      <div id="cards" class="cards"></div>
+    </div>
+
+    <div class="col">
+      <h3>Assistant output (JSON)</h3>
+      <pre id="json"></pre>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
+    async function sendEvent(type, meta) {
+      try {
+        await fetch('/api/event', {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({
+            type,
+            session_id: sessionId,
+            turn: turn,
+            meta: meta || {}
+          })
+        });
+      } catch (e) {}
+    }
+

@@ -1,0 +1,447 @@
+{
+  "version": "taxonomy_v1",
+  "generated_utc": "2025-12-21T20:46:58.813820Z",
+  "source": "data/recipes.json (Step4 baseline)",
+  "fields": {
+    "veg_nonveg": {
+      "observed_values": [
+        "eggitarian",
+        "non_veg",
+        "veg"
+      ],
+      "canonical_values": [
+        "eggitarian",
+        "non_veg",
+        "veg"
+      ]
+    },
+    "primary_protein": {
+      "observed_values": [
+        "chicken",
+        "egg",
+        "fish",
+        "lentils",
+        "mushroom",
+        "mutton",
+        "none",
+        "paneer",
+        "peas",
+        "potato",
+        "prawn",
+        "prawns",
+        "quinoa",
+        "veg",
+        "vegetable",
+        "vegetables"
+      ],
+      "canonical_values": [
+        "chicken",
+        "egg",
+        "fish",
+        "lentils",
+        "mushroom",
+        "mutton",
+        "none",
+        "paneer",
+        "peas",
+        "potato",
+        "prawn",
+        "prawns",
+        "quinoa",
+        "veg",
+        "vegetable",
+        "vegetables"
+      ],
+      "aliases": {
+        "prawns": "prawn",
+        "vegetables": "vegetable",
+        "veg": "vegetable",
+        "none": null
+      },
+      "notes": [
+        "Aliases are recommendations for Step 5.6 normalization; dataset not changed in Step 5.5."
+      ]
+    },
+    "secondary_protein": {
+      "observed_values": [
+        "black_bean",
+        "corn",
+        "lentils",
+        "mushroom",
+        "mutton",
+        "vegetable"
+      ],
+      "canonical_values": [
+        "black_bean",
+        "corn",
+        "lentils",
+        "mushroom",
+        "mutton",
+        "vegetable"
+      ]
+    },
+    "spice_level": {
+      "observed_values": [
+        "medium",
+        "mild",
+        "spicy"
+      ],
+      "canonical_values": [
+        "medium",
+        "mild",
+        "spicy"
+      ]
+    },
+    "oil_level": {
+      "observed_values": [
+        "high",
+        "low",
+        "medium"
+      ],
+      "canonical_values": [
+        "high",
+        "low",
+        "medium"
+      ]
+    },
+    "calorie_density": {
+      "observed_values": [
+        "high",
+        "low",
+        "medium"
+      ],
+      "canonical_values": [
+        "high",
+        "low",
+        "medium"
+      ]
+    },
+    "protein_density": {
+      "observed_values": [
+        "high",
+        "low",
+        "medium"
+      ],
+      "canonical_values": [
+        "high",
+        "low",
+        "medium"
+      ]
+    },
+    "health_positioning": {
+      "observed_values": [
+        "balanced",
+        "comfort",
+        "healthy",
+        "indulgent",
+        "light"
+      ],
+      "canonical_values": [
+        "balanced",
+        "comfort",
+        "healthy",
+        "indulgent",
+        "light"
+      ]
+    },
+    "cuisine_style": {
+      "observed_values": [
+        "asian",
+        "continental",
+        "indian",
+        "indo_chinese",
+        "north_indian",
+        "south_indian",
+        "thai"
+      ],
+      "canonical_values": [
+        "asian",
+        "continental",
+        "indian",
+        "indo_chinese",
+        "north_indian",
+        "south_indian",
+        "thai"
+      ]
+    },
+    "region_style": {
+      "observed_values": [
+        "chettinad",
+        "coastal",
+        "fusion",
+        "goan",
+        "home_style",
+        "hyderabadi",
+        "indo_chinese",
+        "italian",
+        "japanese_fusion",
+        "kerala",
+        "maharashtrian",
+        "malvani",
+        "mangalorean",
+        "north_indian",
+        "punjabi",
+        "south_east_asian",
+        "south_indian",
+        "thai",
+        "western"
+      ],
+      "canonical_values": [
+        "chettinad",
+        "coastal",
+        "fusion",
+        "goan",
+        "home_style",
+        "hyderabadi",
+        "indo_chinese",
+        "italian",
+        "japanese_fusion",
+        "kerala",
+        "maharashtrian",
+        "malvani",
+        "mangalorean",
+        "north_indian",
+        "punjabi",
+        "south_east_asian",
+        "south_indian",
+        "thai",
+        "western"
+      ]
+    },
+    "difficulty_level": {
+      "observed_values": [
+        "easy",
+        "hard",
+        "medium"
+      ],
+      "canonical_values": [
+        "easy",
+        "hard",
+        "medium"
+      ]
+    },
+    "carb_type": {
+      "observed_values": [
+        "bread",
+        "grain",
+        "low_carb",
+        "noodles",
+        "pasta",
+        "rice"
+      ],
+      "canonical_values": [
+        "bread",
+        "grain",
+        "low_carb",
+        "noodles",
+        "pasta",
+        "rice"
+      ]
+    },
+    "meal_type": {
+      "observed_values": [
+        "dinner",
+        "lunch"
+      ],
+      "canonical_values": [
+        "dinner",
+        "lunch"
+      ]
+    },
+    "diet_tags": {
+      "observed_values": [
+        "eggitarian",
+        "healthy",
+        "high_protein",
+        "low_carb",
+        "veg",
+        "vegetarian"
+      ]
+    },
+    "allergen_tags": {
+      "observed_values": [
+        "dairy",
+        "egg",
+        "fish",
+        "gluten",
+        "seafood",
+        "shellfish",
+        "soy"
+      ]
+    },
+    "pairs_with": {
+      "observed_values": [
+        "chapati",
+        "chilli_chicken",
+        "garlic_bread",
+        "jasmine_rice",
+        "jeera_rice",
+        "manchurian",
+        "paratha",
+        "raita",
+        "rice",
+        "salad",
+        "steamed_rice"
+      ]
+    },
+    "avoid_if": {
+      "observed_values": [
+        "egg_allergy",
+        "gluten_intolerant",
+        "lactose_intolerant",
+        "seafood_allergy",
+        "shellfish_allergy"
+      ]
+    },
+    "seasonality": {
+      "observed_values": [
+        "all_year",
+        "summer"
+      ]
+    },
+    "typical_spice_profile": {
+      "observed_values": [
+        "aromatic",
+        "basil",
+        "biryani_spices",
+        "buttery",
+        "capsicum",
+        "chilli",
+        "coastal",
+        "coconut",
+        "coconut_based",
+        "coriander",
+        "creamy",
+        "cumin",
+        "dry_masala",
+        "earthy",
+        "garlic",
+        "garlicky",
+        "ginger",
+        "green chilli",
+        "green masala",
+        "green_chilli",
+        "herby",
+        "homestyle",
+        "jeera",
+        "kadai masala",
+        "kokum",
+        "kolhapuri",
+        "leafy",
+        "lemongrass",
+        "lentil-based",
+        "light",
+        "malvani masala",
+        "masala",
+        "masaledar",
+        "mild",
+        "mustard",
+        "olive_oil",
+        "onion_tomato",
+        "pepper",
+        "peppery",
+        "pickled",
+        "roasted",
+        "schezwan",
+        "simple masala",
+        "simple_masala",
+        "smoky",
+        "soy",
+        "spiced",
+        "spicy",
+        "tandoori",
+        "tangy",
+        "tempered",
+        "thai_red_curry",
+        "tomato",
+        "tomato_based",
+        "umami",
+        "whole_spices"
+      ]
+    },
+    "typical_user_intents": {
+      "observed_values": [
+        "asian curry",
+        "asian flavors",
+        "asian food",
+        "asian veg",
+        "balanced meal",
+        "biryani craving",
+        "budget friendly",
+        "chapati meal",
+        "chicken curry",
+        "coastal Indian",
+        "coastal flavors",
+        "coastal food",
+        "coastal meal",
+        "comfort food",
+        "crowd pleaser",
+        "daily meal",
+        "easy digestion",
+        "easy dinner",
+        "easy protein",
+        "family dinner",
+        "ghar jaisa khana",
+        "ghar ka khana",
+        "ghar style",
+        "healthy",
+        "healthy meal",
+        "healthy non veg",
+        "high protein",
+        "home style",
+        "homestyle",
+        "hosting",
+        "indo chinese",
+        "indo-chinese",
+        "indulgent dinner",
+        "light dinner",
+        "light food",
+        "light meal",
+        "meat lovers",
+        "mild food",
+        "non Indian",
+        "not creamy",
+        "one pot meal",
+        "paneer dish",
+        "pasta craving",
+        "proper Indian curry",
+        "protein meal",
+        "quick meal",
+        "regional Indian",
+        "regional flavor",
+        "regional indian",
+        "restaurant style",
+        "rich flavors",
+        "rich meal",
+        "safe chicken",
+        "safe veg option",
+        "seafood",
+        "simple curry",
+        "simple meal",
+        "simple veg",
+        "simple veg meal",
+        "something different",
+        "something light",
+        "south Indian",
+        "south indian flavors",
+        "south indian veg",
+        "special dinner",
+        "spicy craving",
+        "spicy food",
+        "spicy veg",
+        "two dish combo",
+        "veg combo meal",
+        "veg dinner",
+        "veg high protein",
+        "veg indulgence",
+        "veg meal",
+        "veg rice meal",
+        "weekday dinner",
+        "weekend indulgence",
+        "weekend meal",
+        "weekend treat",
+        "western food"
+      ]
+    }
+  }
+}

@@ -1,0 +1,326 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cook-Kit Recipe Metadata v1",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "veg_nonveg",
+    "primary_protein",
+    "secondary_protein",
+    "contains_paneer",
+    "contains_dairy",
+    "contains_egg",
+    "spice_level",
+    "oil_level",
+    "calorie_density",
+    "protein_density",
+    "health_positioning",
+    "cuisine_style",
+    "region_style",
+    "prep_time_minutes",
+    "cook_time_minutes",
+    "difficulty_level",
+    "carb_type",
+    "meal_type",
+    "diet_tags",
+    "allergen_tags",
+    "comfort_food",
+    "kid_friendly",
+    "weekday_suitable",
+    "weekend_indulgent",
+    "best_seller",
+    "pairs_with",
+    "avoid_if",
+    "seasonality",
+    "typical_spice_profile",
+    "typical_user_intents"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^CK-R\\d{2,3}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "veg_nonveg": {
+      "type": "string",
+      "enum": [
+        "eggitarian",
+        "non_veg",
+        "veg"
+      ]
+    },
+    "primary_protein": {
+      "type": "string",
+      "enum": [
+        "chicken",
+        "egg",
+        "fish",
+        "lentils",
+        "mushroom",
+        "mutton",
+        "none",
+        "paneer",
+        "peas",
+        "potato",
+        "prawn",
+        "prawns",
+        "quinoa",
+        "veg",
+        "vegetable",
+        "vegetables"
+      ]
+    },
+    "secondary_protein": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "black_bean",
+        "corn",
+        "lentils",
+        "mushroom",
+        "mutton",
+        "vegetable",
+        null
+      ]
+    },
+    "contains_paneer": {
+      "type": "boolean"
+    },
+    "contains_dairy": {
+      "type": "boolean"
+    },
+    "contains_egg": {
+      "type": "boolean"
+    },
+    "spice_level": {
+      "type": "string",
+      "enum": [
+        "medium",
+        "mild",
+        "spicy"
+      ]
+    },
+    "oil_level": {
+      "type": "string",
+      "enum": [
+        "high",
+        "low",
+        "medium"
+      ]
+    },
+    "calorie_density": {
+      "type": "string",
+      "enum": [
+        "high",
+        "low",
+        "medium"
+      ]
+    },
+    "protein_density": {
+      "type": "string",
+      "enum": [
+        "high",
+        "low",
+        "medium"
+      ]
+    },
+    "health_positioning": {
+      "type": "string",
+      "enum": [
+        "balanced",
+        "comfort",
+        "healthy",
+        "indulgent",
+        "light"
+      ]
+    },
+    "cuisine_style": {
+      "type": "string",
+      "enum": [
+        "asian",
+        "continental",
+        "indian",
+        "indo_chinese",
+        "north_indian",
+        "south_indian",
+        "thai"
+      ]
+    },
+    "region_style": {
+      "type": "string",
+      "enum": [
+        "chettinad",
+        "coastal",
+        "fusion",
+        "goan",
+        "home_style",
+        "hyderabadi",
+        "indo_chinese",
+        "italian",
+        "japanese_fusion",
+        "kerala",
+        "maharashtrian",
+        "malvani",
+        "mangalorean",
+        "north_indian",
+        "punjabi",
+        "south_east_asian",
+        "south_indian",
+        "thai",
+        "western"
+      ]
+    },
+    "prep_time_minutes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 240
+    },
+    "cook_time_minutes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 240
+    },
+    "difficulty_level": {
+      "type": "string",
+      "enum": [
+        "easy",
+        "hard",
+        "medium"
+      ]
+    },
+    "carb_type": {
+      "type": "string",
+      "enum": [
+        "bread",
+        "grain",
+        "low_carb",
+        "noodles",
+        "pasta",
+        "rice"
+      ]
+    },
+    "meal_type": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "dinner",
+          "lunch"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "diet_tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "eggitarian",
+          "healthy",
+          "high_protein",
+          "low_carb",
+          "veg",
+          "vegetarian"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "allergen_tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "dairy",
+          "egg",
+          "fish",
+          "gluten",
+          "seafood",
+          "shellfish",
+          "soy"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "comfort_food": {
+      "type": "boolean"
+    },
+    "kid_friendly": {
+      "type": "boolean"
+    },
+    "weekday_suitable": {
+      "type": "boolean"
+    },
+    "weekend_indulgent": {
+      "type": "boolean"
+    },
+    "best_seller": {
+      "type": "boolean"
+    },
+    "pairs_with": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "chapati",
+          "chilli_chicken",
+          "garlic_bread",
+          "jasmine_rice",
+          "jeera_rice",
+          "manchurian",
+          "paratha",
+          "raita",
+          "rice",
+          "salad",
+          "steamed_rice"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "avoid_if": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "egg_allergy",
+          "gluten_intolerant",
+          "lactose_intolerant",
+          "seafood_allergy",
+          "shellfish_allergy"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "seasonality": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "all_year",
+          "summer"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "typical_spice_profile": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "typical_user_intents": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    }
+  }
+}

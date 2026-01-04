@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cook-Kit Engine Output v1",
+  "type": "object",
+  "required": ["assistant_json_version", "engine_version", "route", "reply_text", "dish_cards", "escape_options"],
+  "properties": {
+    "assistant_json_version": {"type": "string"},
+    "engine_version": {"type": "string"},
+    "route": {"type": "string", "enum": ["greeting", "info", "recommend", "clarify", "error"]},
+    "reply_text": {"type": "string"},
+    "follow_up_question": {"type": ["string", "null"]},
+    "dish_cards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": {"type": ["string", "number"]},
+          "name": {"type": "string"},
+          "tags": {"type": "array", "items": {"type": "string"}},
+          "cook_time_mins": {"type": ["number", "null"]},
+          "is_veg": {"type": "boolean"}
+        }
+      }
+    },
+    "suggested_actions": {"type": "array", "items": {"type": "string"}},
+    "escape_options": {"type": "array", "items": {"type": "string"}},
+    "debug": {"type": ["object", "null"]}
+  }
+}
